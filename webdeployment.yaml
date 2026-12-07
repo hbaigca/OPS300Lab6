@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webdeployment
+  labels:
+    app: web
+    course: OPS300
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+        course: OPS300
+    spec:
+      containers:
+      - name: webcontainer
+        image: registry.assign.hbaig13.300.ops:5000/nginx:1
+        ports:
+        - containerPort: 80
